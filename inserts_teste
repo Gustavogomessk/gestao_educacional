@@ -1,0 +1,67 @@
+-- Inserindo turmas
+INSERT INTO turmas (id, nome, ano_letivo, periodo, created_at) VALUES
+(1, '1º Ano A', 2025, 'Manhã', NOW()),
+(2, '1º Ano B', 2025, 'Tarde', NOW()),
+(3, '2º Ano A', 2025, 'Manhã', NOW()),
+(4, '2º Ano B', 2025, 'Tarde', NOW()),
+(5, '3º Ano A', 2025, 'Manhã', NOW()),
+(6, '3º Ano B', 2025, 'Tarde', NOW()),
+(7, '1º Ano C', 2025, 'Noite', NOW()),
+(8, '2º Ano C', 2025, 'Noite', NOW()),
+(9, '3º Ano C', 2025, 'Noite', NOW()),
+(10, '4º Ano A', 2025, 'Manhã', NOW());
+
+-- Inserindo usuários
+INSERT INTO usuarios (id, nome, email, senha, tipo, created_at) VALUES
+(1, 'João Silva', 'joao@email.com', '123456', 'aluno', NOW()),
+(2, 'Maria Souza', 'maria@email.com', '123456', 'aluno', NOW()),
+(3, 'Carlos Lima', 'carlos@email.com', '123456', 'aluno', NOW()),
+(4, 'Ana Paula', 'ana@email.com', '123456', 'aluno', NOW()),
+(5, 'Bruno Castro', 'bruno@email.com', '123456', 'aluno', NOW()),
+(6, 'Fernanda Reis', 'fernanda@email.com', '123456', 'professor', NOW()),
+(7, 'Diego Ramos', 'diego@email.com', '123456', 'professor', NOW()),
+(8, 'Luciana Alves', 'luciana@email.com', '123456', 'professor', NOW()),
+(9, 'Rafael Mendes', 'rafael@email.com', '123456', 'professor', NOW()),
+(10, 'Juliana Teixeira', 'juliana@email.com', '123456', 'professor', NOW());
+
+-- Inserindo professores
+INSERT INTO professores (id, usuario_id, nome, cpf, data_nascimento, telefone, formacao) VALUES
+(1, 6, 'Fernanda Reis', '11111111111', '1980-05-10', '11999990001', 'Matemática'),
+(2, 7, 'Diego Ramos', '22222222222', '1975-07-22', '11999990002', 'História'),
+(3, 8, 'Luciana Alves', '33333333333', '1982-01-15', '11999990003', 'Biologia'),
+(4, 9, 'Rafael Mendes', '44444444444', '1979-09-09', '11999990004', 'Química'),
+(5, 10, 'Juliana Teixeira', '55555555555', '1985-03-03', '11999990005', 'Português');
+
+-- Inserindo alunos
+INSERT INTO alunos (id, usuario_id, nome, cpf, data_nascimento, telefone, endereco) VALUES
+(1, 1, 'João Silva', '66666666666', '2008-03-15', '11999991111', 'Rua A, 123'),
+(2, 2, 'Maria Souza', '77777777777', '2008-06-10', '11999992222', 'Rua B, 456'),
+(3, 3, 'Carlos Lima', '88888888888', '2008-09-25', '11999993333', 'Rua C, 789'),
+(4, 4, 'Ana Paula', '99999999999', '2008-12-01', '11999994444', 'Rua D, 101'),
+(5, 5, 'Bruno Castro', '00000000000', '2008-11-11', '11999995555', 'Rua E, 202');
+
+-- Inserindo materiais
+INSERT INTO materiais (id, nome, descricao, carga_horaria, created_at) VALUES
+(1, 'Matemática', 'Estudo de números e lógica', 80, NOW()),
+(2, 'Português', 'Leitura e gramática', 70, NOW()),
+(3, 'História', 'História do Brasil e Geral', 60, NOW()),
+(4, 'Geografia', 'Estudo do espaço e sociedades', 60, NOW()),
+(5, 'Biologia', 'Estudo da vida', 80, NOW()),
+(6, 'Química', 'Transformações da matéria', 80, NOW()),
+(7, 'Física', 'Leis da natureza', 80, NOW()),
+(8, 'Inglês', 'Língua estrangeira', 60, NOW()),
+(9, 'Educação Física', 'Atividades físicas e saúde', 40, NOW()),
+(10, 'Artes', 'Expressão artística', 40, NOW());
+
+-- Inserindo notas
+INSERT INTO notas (id, aluno_id, turma_id, materia_id, valor, tipo_avaliacao, data_avaliacao, bimestre) VALUES
+(1, 1, 1, 1, 8.5, 'Prova', '2025-03-15', 1),
+(2, 2, 1, 2, 7.0, 'Trabalho', '2025-03-20', 1),
+(3, 3, 2, 3, 6.5, 'Prova', '2025-04-01', 1),
+(4, 4, 2, 4, 9.0, 'Prova', '2025-04-05', 1),
+(5, 5, 3, 5, 7.5, 'Trabalho', '2025-04-10', 1),
+(6, 1, 1, 2, 8.0, 'Prova', '2025-05-01', 2),
+(7, 2, 1, 1, 7.8, 'Trabalho', '2025-05-05', 2),
+(8, 3, 2, 2, 6.9, 'Prova', '2025-05-08', 2),
+(9, 4, 2, 3, 8.2, 'Trabalho', '2025-05-12', 2),
+(10, 5, 3, 1, 9.0, 'Prova', '2025-05-15', 2);
